@@ -44,3 +44,9 @@ Aşağıdaki kutular yalnızca ilgili kontrol gerçek uygulama penceresinde yap�
 ## Dosya erişimi ve NuGet düzeltmesi
 
 12 Aralık 2026: Paylaşılan Mac klasöründeki kaynak dosyalarının Windows tarafından salt okunur görülmesine yol açan yazma izinleri düzeltildi. NuGet paket klasörü, proje kökündeki `NuGet.Config` ile `.packages` olarak ayarlandı ve Git tarafından dışlandı. Geçici Windows paket yoluna bağımlılık kaldırıldı. Yeni ayarla uygulama ve kontrol programı yeniden derlendi; canlı API çağrılarını tekrarlamadan 23 servis kontrolünün tamamı geçti.
+
+## Yerleşim iyileştirmesi
+
+12 Aralık 2026: Sabit başlık satırı kaldırıldı. Başlık, açıklamalar, dil seçimleri ve düğmeler içeriğe göre boyutlanıyor. İki beyaz panel ve açık lavanta metin alanları eklendi; metin kutuları kenarlıksız RichTextBox kontrolleriyle düzenlendi.
+
+Pencere gösterilmeden, 1000 × 700 alan içinde normal, 1,5 kat ve 2 kat yazı boyutlarıyla 81 ölçüm kontrolü geçti. Etiketlerin tercih edilen yüksekliği, düğmelerin normal ve çeviri sürerken alana sığması, metin alanlarının boyutu, beş dilin yüklenmesi ve sonuç alanının salt okunur olması denetlendi. Bu ölçümler gerçek monitörde yapılacak görsel kontrolün yerine geçmez.

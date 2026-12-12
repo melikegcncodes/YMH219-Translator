@@ -17,7 +17,7 @@ Türkçe, İngilizce, Almanca, Fransızca ve İspanyolca arasında kısa metin �
 - Metin veya dil değiştiğinde eski sonucu temizleme.
 - Boş metin, aynı dil, uzun metin, bağlantı hatası, zaman aşımı ve geçersiz servis cevabı için anlaşılır uyarılar.
 - Pencere kapanırken bekleyen isteği iptal etme.
-- Mor renkli, iki sütunlu arayüz; formun temel istemci boyutu 1000 × 650, yazı tipi Segoe UI.
+- Açık lavanta zemin üzerinde iki beyaz panel, belirgin Çevir düğmesi ve yazıya göre büyüyen başlık/düğme alanları. Formun temel istemci boyutu 1000 × 700, yazı tipi Segoe UI.
 
 ## Teknolojiler
 
@@ -65,6 +65,8 @@ Translator/
 tests/
   CeviriServisiKontrolleri.csproj
   Program.cs            Servis doğrulama programı
+  ArayuzYerlesimKontrolleri.csproj
+  ArayuzYerlesimKontrolleri.cs  Pencere açmadan yerleşim ölçümleri
 docs/
   test-sonuclari.md      Doğrulanan sonuçlar ve bekleyen kontroller
   ekran-goruntuleri/     Gerçek uygulama görüntüleri için ayrılan klasör
@@ -84,6 +86,8 @@ Bunlar test anındaki servis yanıtlarıdır; sonraki isteklerde sonuç değişe
 
 Bağlantı hatası, sahte HTTP hatasına ek olarak kapalı bir yerel proxy üzerinden gerçek bağlantı başarısızlığı oluşturularak sınandı. **İnternet bağlantısını kapatıp uygulama penceresindeki uyarıyı kontrol etme, kopyalama/temizleme düğmelerinin elle denenmesi ve görsel yerleşim kontrolü henüz yapılmadı.**
 
+Başlık/etiket yükseklikleri, düğmelerin alana sığması ve metin alanlarının kullanılabilir boyutu için normal, 1,5 kat ve 2 kat yazı boyutlarıyla **81 yerleşim kontrolü** de geçti. Bunlar pencere gösterilmeden yapılan ölçümlerdir; gerçek ekrandaki görsel kontrol bekliyor.
+
 Ayrıntılar: [Test sonuçları ve kontrol listesi](docs/test-sonuclari.md).
 
 ### Otomatik kontrolleri yeniden çalıştırma
@@ -96,6 +100,13 @@ msbuild .\tests\CeviriServisiKontrolleri.csproj /restore
 ```
 
 Gerçek servise üç örnek çeviri de göndermek için son komuta `--canli` ekleyin. Canlı kontroller internet bağlantısı ve servisin erişilebilir olmasını gerektirir.
+
+Yerleşim kontrolleri için:
+
+```powershell
+msbuild .\tests\ArayuzYerlesimKontrolleri.csproj /restore
+.\tests\bin\Debug\yerlesim\ArayuzYerlesimKontrolleri.exe
+```
 
 ## Ekran görüntüleri
 
