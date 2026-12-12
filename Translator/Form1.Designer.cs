@@ -121,6 +121,7 @@ namespace Translator
             this.lblSonuc.Text = "Çeviri sonucu";
             this.lblSonuc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // txtKaynakMetin
+            this.txtKaynakMetin.AcceptsReturn = true;
             this.txtKaynakMetin.AccessibleName = "Çevrilecek metin";
             this.txtKaynakMetin.BackColor = System.Drawing.Color.White;
             this.txtKaynakMetin.Dock = System.Windows.Forms.DockStyle.Fill;
