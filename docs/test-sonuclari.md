@@ -29,7 +29,7 @@ Kontrol programı: [tests/Program.cs](../tests/Program.cs).
 
 Aşağıdaki kutular yalnızca ilgili kontrol gerçek uygulama penceresinde yapıldıktan sonra işaretlenmelidir:
 
-- [ ] Pencere, başlık, metinler ve düğmelerin ekrana sığması.
+- [x] Gerçek uygulama görüntülerinde pencere, başlık, metinler ve düğmelerin ekrana sığması.
 - [ ] İki dil kutusunun ve üç düğmenin çalışması.
 - [ ] Kopyalanan sonucun başka bir uygulamaya yapıştırılması.
 - [ ] Temizle düğmesinin iki kutuyu boşaltması.
@@ -38,7 +38,7 @@ Aşağıdaki kutular yalnızca ilgili kontrol gerçek uygulama penceresinde yap�
 - [ ] İnternet kapatıldığında bağlantı uyarısının görünmesi ve uygulamanın açık kalması.
 - [ ] İnternet yeniden açıldığında çevirinin çalışması.
 - [ ] İstek devam ederken pencerenin sorunsuz kapatılması.
-- [ ] İki gerçek uygulama ekran görüntüsünün eklenmesi.
+- [x] Başarılı çeviri ve bağlantı zaman aşımı için iki gerçek uygulama ekran görüntüsünün eklenmesi.
 - [ ] Release paketi hazırlanması ve farklı Windows bilgisayarda denenmesi.
 
 ## Dosya erişimi ve NuGet düzeltmesi
@@ -50,3 +50,7 @@ Aşağıdaki kutular yalnızca ilgili kontrol gerçek uygulama penceresinde yap�
 12 Aralık 2026: Sabit başlık satırı kaldırıldı. Başlık, açıklamalar, dil seçimleri ve düğmeler içeriğe göre boyutlanıyor. İki beyaz panel ve açık lavanta metin alanları eklendi; metin kutuları kenarlıksız RichTextBox kontrolleriyle düzenlendi.
 
 Pencere gösterilmeden, 1000 × 700 alan içinde normal, 1,5 kat ve 2 kat yazı boyutlarıyla 81 ölçüm kontrolü geçti. Etiketlerin tercih edilen yüksekliği, düğmelerin normal ve çeviri sürerken alana sığması, metin alanlarının boyutu, beş dilin yüklenmesi ve sonuç alanının salt okunur olması denetlendi. Bu ölçümler gerçek monitörde yapılacak görsel kontrolün yerine geçmez.
+
+## Release paketi
+
+12 Aralık 2026: Release derlemesi başarılı. `KelimeAtolyesi-Windows.zip` içinde uygulama, bağımlı DLL dosyaları, yapılandırma, sembol dosyası ve çalıştırma notu olmak üzere 13 dosya bulunuyor. ZIP bütünlüğü ve çıkarılan dosyaların kaynaklarla aynı olması doğrulandı. Arşivden çıkarılan `Translator.exe` içindeki servis, aynı paketteki DLL dosyalarıyla gerçek API çevirisi yaptı. Bu kontrol uygulama penceresini açmaz ve farklı bilgisayarda yapılacak denemenin yerine geçmez.

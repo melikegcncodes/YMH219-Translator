@@ -84,9 +84,9 @@ docs/
 
 Bunlar test anındaki servis yanıtlarıdır; sonraki isteklerde sonuç değişebilir.
 
-Bağlantı hatası, sahte HTTP hatasına ek olarak kapalı bir yerel proxy üzerinden gerçek bağlantı başarısızlığı oluşturularak sınandı. **İnternet bağlantısını kapatıp uygulama penceresindeki uyarıyı kontrol etme, kopyalama/temizleme düğmelerinin elle denenmesi ve görsel yerleşim kontrolü henüz yapılmadı.**
+Bağlantı hatası, sahte HTTP hatasına ek olarak kapalı bir yerel proxy üzerinden gerçek bağlantı başarısızlığı oluşturularak sınandı. Gerçek uygulama görüntülerinde başarılı Türkçe–İngilizce çeviri ve bağlantı zaman aşımı uyarısı da görülüyor. Kopyalama/temizleme ve bağlantıyı kapatıp yeniden açma denemelerinin sonuçları için elle kontrol listesi tutuluyor.
 
-Başlık/etiket yükseklikleri, düğmelerin alana sığması ve metin alanlarının kullanılabilir boyutu için normal, 1,5 kat ve 2 kat yazı boyutlarıyla **81 yerleşim kontrolü** de geçti. Bunlar pencere gösterilmeden yapılan ölçümlerdir; gerçek ekrandaki görsel kontrol bekliyor.
+Başlık/etiket yükseklikleri, düğmelerin alana sığması ve metin alanlarının kullanılabilir boyutu için normal, 1,5 kat ve 2 kat yazı boyutlarıyla **81 yerleşim kontrolü** de geçti. Bunlar pencere gösterilmeden yapılan ölçümlerdir. Gerçek uygulama görüntülerinde başlık, paneller ve düğmelerin yerleşimi de görülüyor.
 
 Ayrıntılar: [Test sonuçları ve kontrol listesi](docs/test-sonuclari.md).
 
@@ -110,12 +110,13 @@ msbuild .\tests\ArayuzYerlesimKontrolleri.csproj /restore
 
 ## Ekran görüntüleri
 
-İki gerçek uygulama ekran görüntüsü henüz eklenmedi. Eklenecek görüntüler:
+### Başarılı çeviri
 
-1. Başarılı çeviri: `docs/ekran-goruntuleri/ceviri.png`
-2. İnternet bağlantısı kapalıyken görülen uyarı: `docs/ekran-goruntuleri/baglanti-hatasi.png`
+![Türkçe–İngilizce çeviri](docs/ekran-goruntuleri/ceviri.png)
 
-Dosyalar eklendiğinde bu bölüme görüntüleri ekleyen bağlantılar da konulmalıdır.
+### Bağlantı zaman aşımı uyarısı
+
+![Bağlantı zaman aşımı uyarısı](docs/ekran-goruntuleri/baglanti-hatasi.png)
 
 ## Sınırlamalar ve dağıtım
 
@@ -123,4 +124,4 @@ Dosyalar eklendiğinde bu bölüme görüntüleri ekleyen bağlantılar da konul
 - İstek zaman aşımı **20 saniyedir**. Ücretsiz servisin kota ve erişilebilirlik koşulları çeviriyi etkileyebilir.
 - Makine çevirisi bağlama göre hatalı olabilir; çeviri geçmişi, geçmişi kaydetme ve seslendirme bu sürümde bulunmaz.
 - Uygulama Windows ve .NET Framework içindir. Diğer bilgisayarda .NET Framework 4.7.2 veya uyumlu daha yeni bir .NET Framework sürümü bulunmalıdır.
-- Release paketi hazırlama ve farklı Windows bilgisayarda çalışma testi henüz tamamlanmadı. Dağıtımda EXE ile birlikte gerekli DLL ve yapılandırma dosyalarının tamamı tutulmalıdır.
+- Release paketi hazırlandı; ZIP bütünlüğü ve arşivden çıkarılan servis ile gerçek çeviri kontrol edildi. Farklı Windows bilgisayarda çalışma testi henüz tamamlanmadı. Dağıtımda EXE ile birlikte gerekli DLL ve yapılandırma dosyalarının tamamı tutulmalıdır.
