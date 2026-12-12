@@ -46,6 +46,15 @@ Girilen metin çeviri için üçüncü taraf servise gönderilir. Uygulama API a
 4. **Build → Build Solution** ile derleyin.
 5. Yeşil **Start** düğmesine basın veya **F5** tuşunu kullanın.
 
+## Release paketinden çalıştırma
+
+1. `KelimeAtolyesi-Windows.zip` dosyasının tamamını bir klasöre çıkarın.
+2. Oluşan `KelimeAtolyesi-Windows` klasöründeki `Translator.exe` dosyasını açın.
+3. EXE ile birlikte gelen DLL ve yapılandırma dosyalarını aynı klasörde tutun.
+4. Kaynak ve hedef dili seçip kısa bir metinle çeviri yapın.
+
+Windows üzerinde .NET Framework 4.7.2 veya uyumlu daha yeni bir .NET Framework sürümü bulunmalıdır. Çeviri için internet bağlantısı gerekir. Paket .NET Framework çalışma zamanını içermez.
+
 ## Kullanım
 
 1. Kaynak ve hedef dili seçin.
@@ -84,11 +93,24 @@ docs/
 
 Bunlar test anındaki servis yanıtlarıdır; sonraki isteklerde sonuç değişebilir.
 
-Bağlantı hatası, sahte HTTP hatasına ek olarak kapalı bir yerel proxy üzerinden gerçek bağlantı başarısızlığı oluşturularak sınandı. Gerçek uygulama görüntülerinde başarılı Türkçe–İngilizce çeviri ve bağlantı zaman aşımı uyarısı da görülüyor. Kopyalama/temizleme ve bağlantıyı kapatıp yeniden açma denemelerinin sonuçları için elle kontrol listesi tutuluyor.
+Bağlantı hatası, kapalı bir yerel proxy üzerinden gerçek bağlantı başarısızlığı oluşturularak da sınandı. Gerçek uygulama görüntülerinde başarılı Türkçe–İngilizce çeviri ve bağlantı zaman aşımı uyarısı görülüyor. Elle yapılan denemelerde sonucun başka bir uygulamaya kopyalanması, iki metin alanının temizlenmesi ve internet yeniden açıldıktan sonra çevirinin çalışması doğrulandı.
 
 Başlık/etiket yükseklikleri, düğmelerin alana sığması ve metin alanlarının kullanılabilir boyutu için normal, 1,5 kat ve 2 kat yazı boyutlarıyla **81 yerleşim kontrolü** de geçti. Bunlar pencere gösterilmeden yapılan ölçümlerdir. Gerçek uygulama görüntülerinde başlık, paneller ve düğmelerin yerleşimi de görülüyor.
 
-Ayrıntılar: [Test sonuçları ve kontrol listesi](docs/test-sonuclari.md).
+Release ZIP'inin bütünlüğü ve arşivden çıkarılan servis ile gerçek çeviri kontrol edildi. Paket farklı bir Windows bilgisayarda da açıldı ve çeviri başarıyla çalıştı. Bu elle denemelerin sonuçları 12 Aralık 2026'da kayda geçirildi.
+
+| Kontrol | Sonuç |
+|---|---|
+| Debug ve Release derlemesi | Başarılı |
+| Servis kontrolleri | 26/26 başarılı |
+| Yerleşim ölçümleri | 81/81 başarılı |
+| Gerçek uygulama ekran görüntüleri | İki görüntü eklendi |
+| Sonucu kopyalama ve metinleri temizleme | Elle doğrulandı |
+| İnternet yeniden açıldıktan sonra çeviri | Elle doğrulandı |
+| ZIP bütünlüğü ve paket içindeki servis | Başarılı |
+| Farklı Windows bilgisayarda açılış ve çeviri | Elle doğrulandı |
+
+Ayrıntılar ve ek kontrol kapsamı: [Test sonuçları ve kontrol listesi](docs/test-sonuclari.md).
 
 ### Otomatik kontrolleri yeniden çalıştırma
 
@@ -124,4 +146,4 @@ msbuild .\tests\ArayuzYerlesimKontrolleri.csproj /restore
 - İstek zaman aşımı **20 saniyedir**. Ücretsiz servisin kota ve erişilebilirlik koşulları çeviriyi etkileyebilir.
 - Makine çevirisi bağlama göre hatalı olabilir; çeviri geçmişi, geçmişi kaydetme ve seslendirme bu sürümde bulunmaz.
 - Uygulama Windows ve .NET Framework içindir. Diğer bilgisayarda .NET Framework 4.7.2 veya uyumlu daha yeni bir .NET Framework sürümü bulunmalıdır.
-- Release paketi hazırlandı; ZIP bütünlüğü ve arşivden çıkarılan servis ile gerçek çeviri kontrol edildi. Farklı Windows bilgisayarda çalışma testi henüz tamamlanmadı. Dağıtımda EXE ile birlikte gerekli DLL ve yapılandırma dosyalarının tamamı tutulmalıdır.
+- Release paketi farklı bir Windows bilgisayarda açılıp çeviri ile denendi. Dağıtımda EXE ile birlikte gerekli DLL ve yapılandırma dosyalarının tamamı tutulmalıdır.

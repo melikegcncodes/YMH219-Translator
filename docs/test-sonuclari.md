@@ -25,21 +25,23 @@
 
 Kontrol programı: [tests/Program.cs](../tests/Program.cs).
 
-## Elle yapılmayı bekleyenler
+## Elle yapılan kontroller
 
-Aşağıdaki kutular yalnızca ilgili kontrol gerçek uygulama penceresinde yapıldıktan sonra işaretlenmelidir:
+İşaretli maddeler gerçek uygulama görüntüleri veya 12 Aralık 2026 tarihinde bildirilen elle deneme sonuçları ile doğrulandı. Boş kutular için ayrıca deneme sonucu kaydedilmedi.
 
 - [x] Gerçek uygulama görüntülerinde pencere, başlık, metinler ve düğmelerin ekrana sığması.
-- [ ] İki dil kutusunun ve üç düğmenin çalışması.
-- [ ] Kopyalanan sonucun başka bir uygulamaya yapıştırılması.
-- [ ] Temizle düğmesinin iki kutuyu boşaltması.
+- [x] Çevir düğmesiyle gerçek çeviri sonucunun alınması.
+- [ ] Kaynak ve hedef dil seçimlerinin farklı diller arasında elle değiştirilip denenmesi.
+- [x] Kopyalanan sonucun başka bir uygulamaya yapıştırılması.
+- [x] Temizle düğmesinin iki kutuyu boşaltması.
 - [ ] Girdi veya dil değişince eski sonucun silinmesi.
 - [ ] İstek sürerken pencerenin yanıt vermeye devam etmesi.
-- [ ] İnternet kapatıldığında bağlantı uyarısının görünmesi ve uygulamanın açık kalması.
-- [ ] İnternet yeniden açıldığında çevirinin çalışması.
+- [x] Bağlantı sorunu sırasında zaman aşımı uyarısının görünmesi ve uygulamanın açık kalması.
+- [x] İnternet yeniden açıldığında çevirinin çalışması.
 - [ ] İstek devam ederken pencerenin sorunsuz kapatılması.
 - [x] Başarılı çeviri ve bağlantı zaman aşımı için iki gerçek uygulama ekran görüntüsünün eklenmesi.
-- [ ] Release paketi hazırlanması ve farklı Windows bilgisayarda denenmesi.
+- [x] Release paketinin hazırlanması ve arşiv bütünlüğünün doğrulanması.
+- [x] Paketin farklı Windows bilgisayarda açılıp çeviri ile denenmesi.
 
 ## Dosya erişimi ve NuGet düzeltmesi
 
@@ -54,3 +56,14 @@ Pencere gösterilmeden, 1000 × 700 alan içinde normal, 1,5 kat ve 2 kat yazı 
 ## Release paketi
 
 12 Aralık 2026: Release derlemesi başarılı. `KelimeAtolyesi-Windows.zip` içinde uygulama, bağımlı DLL dosyaları, yapılandırma, sembol dosyası ve çalıştırma notu olmak üzere 13 dosya bulunuyor. ZIP bütünlüğü ve çıkarılan dosyaların kaynaklarla aynı olması doğrulandı. Arşivden çıkarılan `Translator.exe` içindeki servis, aynı paketteki DLL dosyalarıyla gerçek API çevirisi yaptı. Bu kontrol uygulama penceresini açmaz ve farklı bilgisayarda yapılacak denemenin yerine geçmez.
+
+## Farklı bilgisayar ve elle kullanım sonucu
+
+12 Aralık 2026 tarihinde bildirilen deneme sonuçları:
+
+- ZIP paketi farklı bir Windows bilgisayarda açıldı ve çeviri çalıştı.
+- Çeviri sonucu başka bir uygulamaya kopyalandı.
+- Temizle düğmesi ile metin alanları temizlendi.
+- İnternet yeniden açıldıktan sonra çeviri yeniden çalıştı.
+
+Diğer bilgisayarın Windows sürümü bildirilmediği için belirli bir sürüm numarası kaydedilmedi. Ek kontrol listesindeki diğer elle denemeler bu sonuçlardan varsayılmadı.
