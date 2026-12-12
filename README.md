@@ -42,7 +42,7 @@ Girilen metin çeviri için üçüncü taraf servise gönderilir. Uygulama API a
 
 1. Windows üzerinde Visual Studio, **.NET masaüstü geliştirme** iş yükü ve .NET Framework 4.7.2 hedefleme araçları bulunmalıdır.
 2. `YMH219-Translator.slnx` dosyasını bu biçimi destekleyen Visual Studio sürümünde açın. Alternatif olarak `Translator/Translator.csproj` dosyasını açabilirsiniz.
-3. Gerekirse Solution Explorer'daki çözüme sağ tıklayıp **Restore NuGet Packages** seçin. Paket, `PackageReference` ile projeye kayıtlıdır.
+3. Projedeki `NuGet.Config`, paketleri proje içindeki `.packages` klasörüne indirir. Bu klasör Git tarafından dışlanır; kullanıcıya özel veya geçici Windows paket yolları kullanılmaz. Gerekirse Solution Explorer'daki çözüme sağ tıklayıp **Restore NuGet Packages** seçin. Paket, `PackageReference` ile projeye kayıtlıdır.
 4. **Build → Build Solution** ile derleyin.
 5. Yeşil **Start** düğmesine basın veya **F5** tuşunu kullanın.
 

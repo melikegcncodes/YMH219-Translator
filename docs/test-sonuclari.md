@@ -40,3 +40,7 @@ Aşağıdaki kutular yalnızca ilgili kontrol gerçek uygulama penceresinde yap�
 - [ ] İstek devam ederken pencerenin sorunsuz kapatılması.
 - [ ] İki gerçek uygulama ekran görüntüsünün eklenmesi.
 - [ ] Release paketi hazırlanması ve farklı Windows bilgisayarda denenmesi.
+
+## Dosya erişimi ve NuGet düzeltmesi
+
+12 Aralık 2026: Paylaşılan Mac klasöründeki kaynak dosyalarının Windows tarafından salt okunur görülmesine yol açan yazma izinleri düzeltildi. NuGet paket klasörü, proje kökündeki `NuGet.Config` ile `.packages` olarak ayarlandı ve Git tarafından dışlandı. Geçici Windows paket yoluna bağımlılık kaldırıldı. Yeni ayarla uygulama ve kontrol programı yeniden derlendi; canlı API çağrılarını tekrarlamadan 23 servis kontrolünün tamamı geçti.
