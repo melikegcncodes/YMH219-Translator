@@ -1,7 +1,115 @@
 # Melike’nin Kelime Atölyesi
 
-YMH219 için Windows Forms ile geliştirilen çok dilli çeviri uygulaması.
+Türkçe, İngilizce, Almanca, Fransızca ve İspanyolca arasında kısa metin çevirisi yapan Windows Forms uygulaması. YMH219 Nesne Tabanlı Programlama dersi Ek Ödev 8 kapsamında geliştirilmiştir.
 
-Aşama 1: Başlangıç projesi oluşturuldu. API bağlantısı ve çeviri işlevleri sonraki aşamalarda eklenecek.
+**Öğrenci:** Melike Gücin
 
-Melike Gücin — 240541081
+**Öğrenci numarası:** 240541081
+
+**GitHub profili:** [melikegcncodes](https://github.com/melikegcncodes)
+
+## Özellikler
+
+- Kaynak ve hedef dil seçimi; çevrilecek metin ve salt okunur sonuç kutusu.
+- MyMemory API ile gerçek çeviri.
+- `HttpClient` ve `async/await` ile asenkron istek. İstek devam ederken yinelenen çeviri engellenir.
+- Sonucu panoya kopyalama ve metinleri temizleme.
+- Metin veya dil değiştiğinde eski sonucu temizleme.
+- Boş metin, aynı dil, uzun metin, bağlantı hatası, zaman aşımı ve geçersiz servis cevabı için anlaşılır uyarılar.
+- Pencere kapanırken bekleyen isteği iptal etme.
+- Mor renkli, iki sütunlu arayüz; formun temel istemci boyutu 1000 × 650, yazı tipi Segoe UI.
+
+## Teknolojiler
+
+| Bileşen | Kullanım |
+|---|---|
+| C# / Windows Forms | Masaüstü arayüzü |
+| .NET Framework 4.7.2 | Uygulamanın hedef çalışma ortamı |
+| `System.Net.Http.HttpClient` | HTTP istekleri |
+| NuGet `System.Text.Json` 11.0.1 | JSON yanıtını okuma |
+| MyMemory API | Çeviri hizmeti |
+
+## API seçimi ve veri akışı
+
+MyMemory, kısa metinleri API anahtarı gerektirmeden çevirmeye izin verdiği için seçildi. Uygulama HTTPS üzerinden yalnızca `GET https://api.mymemory.translated.net/get` isteğini kullanır. Kaynak metin `q`, dil çifti `langpair` parametresinde gönderilir. Parametreler URL için kodlanır; JSON içindeki `responseStatus` ve `responseData.translatedText` alanları doğrulanır.
+
+Girilen metin çeviri için üçüncü taraf servise gönderilir. Uygulama API anahtarı, hesap parolası veya e-posta adresi kullanmaz; çeviri geçmişini diske kaydetmez.
+
+- [MyMemory API belgeleri](https://mymemory.translated.net/doc/spec.php)
+- [System.Text.Json 11.0.1](https://www.nuget.org/packages/System.Text.Json/11.0.1)
+
+## Kaynak koddan çalıştırma
+
+1. Windows üzerinde Visual Studio, **.NET masaüstü geliştirme** iş yükü ve .NET Framework 4.7.2 hedefleme araçları bulunmalıdır.
+2. `YMH219-Translator.slnx` dosyasını bu biçimi destekleyen Visual Studio sürümünde açın. Alternatif olarak `Translator/Translator.csproj` dosyasını açabilirsiniz.
+3. Gerekirse Solution Explorer'daki çözüme sağ tıklayıp **Restore NuGet Packages** seçin. Paket, `PackageReference` ile projeye kayıtlıdır.
+4. **Build → Build Solution** ile derleyin.
+5. Yeşil **Start** düğmesine basın veya **F5** tuşunu kullanın.
+
+## Kullanım
+
+1. Kaynak ve hedef dili seçin.
+2. Soldaki **Çevrilecek metin** kutusuna kısa bir metin yazın.
+3. **Çevir** düğmesine basın. Çeviri sağdaki **Çeviri sonucu** kutusunda görünür.
+4. **Sonucu Kopyala** ile sonucu panoya alın; **Temizle** ile metinleri silin.
+
+## Proje yapısı
+
+```text
+Translator/
+  Form1.Designer.cs     Form, kontroller ve yerleşim
+  Form1.cs              Düğmeler, durum bildirimi ve iptal yönetimi
+  CeviriServisi.cs       HTTP, JSON ve servis hatalarının yönetimi
+  Program.cs            Uygulama başlangıcı
+  Translator.csproj     .NET Framework ve NuGet ayarları
+tests/
+  CeviriServisiKontrolleri.csproj
+  Program.cs            Servis doğrulama programı
+docs/
+  test-sonuclari.md      Doğrulanan sonuçlar ve bekleyen kontroller
+  ekran-goruntuleri/     Gerçek uygulama görüntüleri için ayrılan klasör
+```
+
+## Testler ve mevcut durum
+
+12 Aralık 2026'da Windows üzerinde **Debug derlemesi başarılı oldu**. Servis kontrol programındaki **26 kontrol geçti**: 23 girdi, hata, asenkron işlem ve iptal kontrolü; ayrıca gerçek MyMemory servisine yapılan üç çeviri isteği.
+
+| Gerçek API denemesi | Dönen sonuç |
+|---|---|
+| `Merhaba` — Türkçe → İngilizce | `Hello there!` |
+| `Good morning.` — İngilizce → Türkçe | `Günaydın.` |
+| `Merhaba` — Türkçe → Almanca | `Guten Tag,` |
+
+Bunlar test anındaki servis yanıtlarıdır; sonraki isteklerde sonuç değişebilir.
+
+Bağlantı hatası, sahte HTTP hatasına ek olarak kapalı bir yerel proxy üzerinden gerçek bağlantı başarısızlığı oluşturularak sınandı. **İnternet bağlantısını kapatıp uygulama penceresindeki uyarıyı kontrol etme, kopyalama/temizleme düğmelerinin elle denenmesi ve görsel yerleşim kontrolü henüz yapılmadı.**
+
+Ayrıntılar: [Test sonuçları ve kontrol listesi](docs/test-sonuclari.md).
+
+### Otomatik kontrolleri yeniden çalıştırma
+
+Windows'ta Visual Studio geliştirici ortamında, proje kökünden çalıştırın:
+
+```powershell
+msbuild .\tests\CeviriServisiKontrolleri.csproj /restore
+.\tests\bin\Debug\CeviriServisiKontrolleri.exe
+```
+
+Gerçek servise üç örnek çeviri de göndermek için son komuta `--canli` ekleyin. Canlı kontroller internet bağlantısı ve servisin erişilebilir olmasını gerektirir.
+
+## Ekran görüntüleri
+
+İki gerçek uygulama ekran görüntüsü henüz eklenmedi. Eklenecek görüntüler:
+
+1. Başarılı çeviri: `docs/ekran-goruntuleri/ceviri.png`
+2. İnternet bağlantısı kapalıyken görülen uyarı: `docs/ekran-goruntuleri/baglanti-hatasi.png`
+
+Dosyalar eklendiğinde bu bölüme görüntüleri ekleyen bağlantılar da konulmalıdır.
+
+## Sınırlamalar ve dağıtım
+
+- Servisin istek başına metin sınırı **500 UTF-8 bayttır**; bu, 500 karakter anlamına gelmez. Uygulama sınırı aşan metni isteği göndermeden reddeder.
+- İstek zaman aşımı **20 saniyedir**. Ücretsiz servisin kota ve erişilebilirlik koşulları çeviriyi etkileyebilir.
+- Makine çevirisi bağlama göre hatalı olabilir; çeviri geçmişi, geçmişi kaydetme ve seslendirme bu sürümde bulunmaz.
+- Uygulama Windows ve .NET Framework içindir. Diğer bilgisayarda .NET Framework 4.7.2 veya uyumlu daha yeni bir .NET Framework sürümü bulunmalıdır.
+- Release paketi hazırlama ve farklı Windows bilgisayarda çalışma testi henüz tamamlanmadı. Dağıtımda EXE ile birlikte gerekli DLL ve yapılandırma dosyalarının tamamı tutulmalıdır.

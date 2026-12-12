@@ -1,0 +1,42 @@
+# Test sonuçları
+
+**Tarih:** 12 Aralık 2026
+
+**Ortam:** Windows sanal makinesi, Visual Studio MSBuild 18.12.3, .NET Framework 4.7.2 hedefi
+
+**Derleme:** Debug — başarılı
+
+**Servis kontrol programı:** 26/26 başarılı
+
+## Otomatik doğrulananlar
+
+- Unicode metin ve HTML karakterlerinin çözümlenmesi.
+- Metnin ve dil çiftinin URL için kodlanması.
+- Boş metin, eksik dil ve aynı dil seçiminin reddedilmesi.
+- Çok baytlı Türkçe karakterlerle 500 UTF-8 bayt sınırı; tam 500 baytın kabul edilmesi.
+- Geçersiz girdi için HTTP isteği gönderilmemesi.
+- Bağlantı hatası ve zaman aşımının anlaşılır servis hatasına dönüşmesi.
+- HTTP 429 ve HTTP 500 yanıtları.
+- Bozuk JSON, yanlış kök tipi, eksik durum alanı, API hata durumu, boş sonuç ve geçersiz sonuç yapısı.
+- İstekten önce ve istek devam ederken iptal.
+- Bekleyen HTTP işleminin çağıran akışı engellememesi ve sonradan tamamlanabilmesi.
+- Kapalı yerel proxy kullanılarak gerçek bağlantı başarısızlığının yönetilmesi. Ana internet bağlantısı kapatılmadı.
+- Gerçek MyMemory API ile Türkçe → İngilizce, İngilizce → Türkçe ve Türkçe → Almanca çeviri.
+
+Kontrol programı: [tests/Program.cs](../tests/Program.cs).
+
+## Elle yapılmayı bekleyenler
+
+Aşağıdaki kutular yalnızca ilgili kontrol gerçek uygulama penceresinde yapıldıktan sonra işaretlenmelidir:
+
+- [ ] Pencere, başlık, metinler ve düğmelerin ekrana sığması.
+- [ ] İki dil kutusunun ve üç düğmenin çalışması.
+- [ ] Kopyalanan sonucun başka bir uygulamaya yapıştırılması.
+- [ ] Temizle düğmesinin iki kutuyu boşaltması.
+- [ ] Girdi veya dil değişince eski sonucun silinmesi.
+- [ ] İstek sürerken pencerenin yanıt vermeye devam etmesi.
+- [ ] İnternet kapatıldığında bağlantı uyarısının görünmesi ve uygulamanın açık kalması.
+- [ ] İnternet yeniden açıldığında çevirinin çalışması.
+- [ ] İstek devam ederken pencerenin sorunsuz kapatılması.
+- [ ] İki gerçek uygulama ekran görüntüsünün eklenmesi.
+- [ ] Release paketi hazırlanması ve farklı Windows bilgisayarda denenmesi.
