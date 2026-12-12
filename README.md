@@ -48,6 +48,8 @@ Girilen metin çeviri için üçüncü taraf servise gönderilir. Uygulama API a
 
 ## Release paketinden çalıştırma
 
+**Hazır Windows paketi:** [v1.0.0 ZIP dosyasını indir](https://github.com/melikegcncodes/YMH219-Translator/releases/download/v1.0.0/KelimeAtolyesi-Windows.zip) · [Sürüm sayfası](https://github.com/melikegcncodes/YMH219-Translator/releases/tag/v1.0.0)
+
 1. `KelimeAtolyesi-Windows.zip` dosyasının tamamını bir klasöre çıkarın.
 2. Oluşan `KelimeAtolyesi-Windows` klasöründeki `Translator.exe` dosyasını açın.
 3. EXE ile birlikte gelen DLL ve yapılandırma dosyalarını aynı klasörde tutun.

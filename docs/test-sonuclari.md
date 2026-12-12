@@ -67,3 +67,7 @@ Pencere gösterilmeden, 1000 × 700 alan içinde normal, 1,5 kat ve 2 kat yazı 
 - İnternet yeniden açıldıktan sonra çeviri yeniden çalıştı.
 
 Diğer bilgisayarın Windows sürümü bildirilmediği için belirli bir sürüm numarası kaydedilmedi. Ek kontrol listesindeki diğer elle denemeler bu sonuçlardan varsayılmadı.
+
+## v1.0.0 yayımlama doğrulaması
+
+12 Aralık 2026: Uygulama Release yapılandırmasıyla yeniden derlendi. Release yapılandırmasında 23 servis kontrolü ve 81 yerleşim kontrolü geçti. Hazırlanan 13 dosyalı ZIP için arşiv bütünlüğü ve çıkarılan dosyaların içerikleri doğrulandı. Arşivden çıkarılan uygulamanın servisi, paket içindeki bağımlılıklarla gerçek API çevirisi yaptı. İndirilebilir paket GitHub Releases bölümünde `v1.0.0` etiketiyle sunulur.
